@@ -14,7 +14,7 @@ class Solution:
             for b in mapping[digits[1]]:
                 result.append(a+b)
         return result'''
-        if not digits:
+        '''if not digits:
             return []
 
         mapping={
@@ -34,5 +34,33 @@ class Solution:
                     temp.append(comb+letter)
 
             result=temp
+
+        return result'''
+        if not digits:
+            return []
+
+        mapping={
+            "2":"abc","3":"def",
+            "4":"ghi","5":"jkl",
+            "6":"mno","7":"pqrs",
+            "8":"tuv","9":"wxyz"
+        }
+        result=[]
+        path=[]
+
+        def backtrack(index):
+            if index==len(digits):
+                result.append("".join(path))
+                return 
+            letters=mapping[digits[index]]
+
+            for letter in letters:
+                path.append(letter)
+
+                backtrack(index+1)
+
+                path.pop()
+
+        backtrack(0)
 
         return result
